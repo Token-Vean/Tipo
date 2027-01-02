@@ -3,6 +3,13 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 Tipo sigue [versionado semántico](https://semver.org/lang/es/) en su variante beta.
 
+## Sin publicar
+
+### Seguridad
+
+- **pypdf** 6.21.4 → **7.3.1**: CVE-2026-150312, consumo de memoria con tablas
+  CMap manipuladas en un PDF. Tipo lee PDF aportados por el usuario.
+
 ## [0.3.1-beta.1] — 2026-11-25
 
 Release de **seguridad y privacidad** preparada para el curso de SEDIC.
