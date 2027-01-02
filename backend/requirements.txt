@@ -55,6 +55,11 @@
 #                                         (lxml entra por python-docx), pero se
 #                                         sube para que pip-audit --strict no
 #                                         bloquee el CI.
+#
+# Actualizaciones de seguridad (enero 2027):
+#   - pypdf             6.21.4 -> 7.3.1   CVE-2026-150312: consumo de memoria con
+#                                         tablas CMap manipuladas (corregido en
+#                                         7.2.0).
 # =============================================================================
 
 # Web / API
@@ -71,7 +76,7 @@ anyio==4.14.2
 pyyaml==6.0.3
 
 # Procesamiento de documentos
-pypdf==6.21.4
+pypdf==7.3.1
 pypdfium2==5.7.1
 python-docx==1.2.0
 Pillow==13.0.0
