@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  # Solo se cancelan ejecuciones de un mismo PR; las de main terminan siempre.
+  group: security-checks-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
@@ -99,6 +104,7 @@ jobs:
         with:
           name: python-security-reports
           if-no-files-found: ignore
+          retention-days: 3
           path: |
             pip-audit-results.json
             sbom-python.cdx.json
@@ -221,6 +227,7 @@ jobs:
         with:
           name: docker-security-reports
           if-no-files-found: ignore
+          retention-days: 3
           path: |
             trivy-image-table.txt
             trivy-image.json

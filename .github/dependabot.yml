@@ -18,8 +18,7 @@ updates:
   - package-ecosystem: "pip"
     directory: "/backend"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
       time: "07:00"
       timezone: "Europe/Madrid"
     open-pull-requests-limit: 10
@@ -30,20 +29,24 @@ updates:
       prefix: "deps"
       include: "scope"
     # Agrupa las actualizaciones de parche/menor no relacionadas con seguridad
-    # en un único PR para reducir ruido. Las de seguridad llegan por separado.
+    # en un único PR para reducir ruido. Las de seguridad van en otro PR, también
+    # agrupado, y no esperan al calendario mensual. Requieren «Dependabot security
+    # updates» activado en los ajustes del repositorio.
     groups:
       python-minor-patch:
         applies-to: version-updates
         update-types:
           - "minor"
           - "patch"
+      python-seguridad:
+        applies-to: security-updates
+        patterns: ["*"]
 
   # --- Imagen base de Docker (backend/Dockerfile) ---
   - package-ecosystem: "docker"
     directory: "/backend"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
       time: "07:00"
       timezone: "Europe/Madrid"
     open-pull-requests-limit: 5
@@ -57,8 +60,7 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "monthly"
       time: "07:00"
       timezone: "Europe/Madrid"
     open-pull-requests-limit: 5
@@ -67,3 +69,7 @@ updates:
       - "ci"
     commit-message:
       prefix: "deps(ci)"
+    groups:
+      actions:
+        applies-to: version-updates
+        patterns: ["*"]
