@@ -10,4 +10,4 @@ Los middlewares que toman decisiones de autorización o de exención (autenticac
 
 ## Comunicación de vulnerabilidades
 
-Si detecta un problema de seguridad, no lo publique en un issue abierto. Contacte de forma privada con el mantenedor.
+Si detecta un problema de seguridad, no lo publique en un issue abierto. Comuníquelo con un [informe privado en GitHub](https://github.com/Token-Vean/Tipo/security/advisories/new), que solo verán el mantenedor y quien lo envía. No adjunte documentos reales ni datos personales.
